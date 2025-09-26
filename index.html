@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bug WA Script</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0a1d4d, #1f4fa0, #ff4d88, #ff2d2d);
+      background-size: 300% 300%;
+      animation: gradientMove 10s ease infinite;
+      font-family: Arial, sans-serif;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(255, 100, 150, 0.8);
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 0 0 10px #ff2d2d, 0 0 20px #1f4fa0;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1em;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #ddd;
+    }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #ff2d2d, #ff4d88);
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 100, 150, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 100, 150, 1);
+    }
+
+    dialog {
+      padding: 20px;
+      border: none;
+      border-radius: 15px;
+      background: rgba(20, 20, 50, 0.9);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 50, 100, 0.8);
+    }
+
+    dialog::backdrop {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>anto ledis</h1>
+    <input type="text" placeholder="masukka nomor target" id="targetInput">
+    <br>
+    <button onclick="openDialog()">send to bug</button>
+  </div>
+
+  <dialog id="bugDialog">
+    <h2>Script Bug WA Nya</h2>
+    <p>🚨 Nomor target: <span id="targetDisplay"></span></p>
+    <button onclick="closeDialog()">Close</button>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('bugDialog');
+    const targetInput = document.getElementById('targetInput');
+    const targetDisplay = document.getElementById('targetDisplay');
+
+    function openDialog() {
+      if (targetInput.value.trim() === "") {
+        alert("Masukkan nomor target terlebih dahulu!");
+        return;
+      }
+      targetDisplay.textContent = targetInput.value;
+      dialog.showModal();
+    }
+
+    function closeDialog() {
+      dialog.close();
+    }
+  </script>
+</body>
+</html>
